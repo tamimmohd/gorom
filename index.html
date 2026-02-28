@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prove It</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#1f1c2c,#928dab);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+#container {
+  max-width: 400px;
+}
+
+button {
+  position: absolute;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  color: #1f1c2c;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#message {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+  <h2>
+    SAF,<br><br>
+    If you really don’t like Tamim…<br>
+    prove it.
+  </h2>
+  <div id="message"></div>
+</div>
+
+<button id="noBtn">I Don’t Like Tamim</button>
+
+<script>
+const btn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+
+let attempts = 0;
+
+function moveButton() {
+  attempts++;
+
+  const maxX = window.innerWidth - btn.offsetWidth;
+  const maxY = window.innerHeight - btn.offsetHeight;
+
+  btn.style.left = Math.random() * maxX + "px";
+  btn.style.top = Math.random() * maxY + "px";
+
+  if (attempts >= 6) {
+    message.innerHTML = `
+    See?<br><br>
+    You can’t even press it 😌<br><br>
+    It’s okay.<br>
+    You don’t have to prove anything.
+    `;
+  }
+}
+
+btn.addEventListener("mouseover", moveButton);
+btn.addEventListener("click", moveButton);
+
+// Initial random position
+btn.style.left = "50%";
+btn.style.top = "70%";
+btn.style.transform = "translate(-50%, -50%)";
+</script>
+
+</body>
+</html>
